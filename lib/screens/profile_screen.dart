@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/api_client.dart';
 import '../data/models.dart';
 import '../theme/app_theme.dart';
+import '../utils/viewer_style.dart';
 import '../widgets/motion.dart';
 import '../widgets/safety_sheets.dart';
 import '../widgets/status_views.dart';
@@ -257,6 +258,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: _pickTheme,
               ),
               Divider(height: 1, color: AppTheme.kBorder, thickness: 1.5),
+              _buildSettingTile(
+                Icons.photo_library_outlined,
+                "Photo viewer",
+                ViewerStyleController.instance.polaroid ? "Polaroid" : "Story",
+                onTap: _pickViewer,
+              ),
+              Divider(height: 1, color: AppTheme.kBorder, thickness: 1.5),
               _buildSettingTile(Icons.group_outlined, "Friends & requests", "", onTap: () => _openFriends(0)),
               Divider(height: 1, color: AppTheme.kBorder, thickness: 1.5),
               _buildSettingTile(Icons.block_rounded, "Blocked people", "", onTap: _openBlocked),
@@ -394,6 +402,67 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
     // Saving it rebuilds the whole app in the new colours (see SonderApp); this tab stays open.
     if (picked != null && picked != current) await ThemeController.instance.set(picked);
+  }
+
+  /// How opened capsules show their photos: Polaroid prints (default) or the story-style slideshow.
+  Future<void> _pickViewer() async {
+    final current = ViewerStyleController.instance.style.value;
+    final picked = await showModalBottomSheet<PhotoViewerStyle>(
+      context: context,
+      backgroundColor: AppTheme.kBackground,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        side: BorderSide(color: AppTheme.kBorder, width: 2),
+      ),
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("Photo viewer", style: AppTheme.display(26)),
+              const SizedBox(height: 4),
+              Text(
+                "How a capsule's photos show when it opens, and in your Past Vault.",
+                style: TextStyle(color: AppTheme.kTextSecondary, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              for (final (style, icon, title, hint) in const [
+                (
+                  PhotoViewerStyle.polaroid,
+                  Icons.photo_camera_outlined,
+                  "Polaroid (default)",
+                  "Each photo slides out of an instant camera and develops. Drag to the next one.",
+                ),
+                (
+                  PhotoViewerStyle.story,
+                  Icons.slideshow_outlined,
+                  "Story",
+                  "A full-screen slideshow that plays by itself, like stories.",
+                ),
+              ])
+                ListTile(
+                  key: Key('viewer-${style.name}'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(icon, color: AppTheme.kTextPrimary),
+                  title: Text(
+                    title,
+                    style: TextStyle(fontWeight: FontWeight.w800, color: AppTheme.kTextPrimary),
+                  ),
+                  subtitle: Text(hint, style: TextStyle(color: AppTheme.kTextSecondary)),
+                  trailing: style == current ? Icon(Icons.check_circle_rounded, color: AppTheme.kTextPrimary) : null,
+                  onTap: () => Navigator.pop(context, style),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null && picked != current) {
+      await ViewerStyleController.instance.set(picked);
+      if (mounted) setState(() {});
+    }
   }
 
   Future<void> _openFriends(int tab) async {

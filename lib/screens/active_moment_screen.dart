@@ -17,7 +17,7 @@ import '../widgets/status_views.dart';
 import 'camera_screen.dart';
 import 'create_moment_screen.dart';
 import 'reveal_screen.dart';
-import 'story_viewer_screen.dart';
+import 'photo_viewer.dart';
 
 class ActiveMomentScreen extends StatefulWidget {
   final Moment moment;
@@ -325,13 +325,7 @@ class _ActiveMomentScreenState extends State<ActiveMomentScreen> with SingleTick
       showSnack(context, 'That photo is no longer available.');
       return;
     }
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (context) => StoryViewerScreen(moment: _moment, memories: photos, initialIndex: index),
-      ),
-    );
+    await openPhotoViewer(context, moment: _moment, memories: photos, index: index);
   }
 
   bool get _canEdit => !widget.chatOnly && !_moment.isUnlocked && _moment.createdBy(_api.currentUser.value?.id);

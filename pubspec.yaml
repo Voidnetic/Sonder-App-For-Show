@@ -34,11 +34,14 @@ flutter:
   assets:
     - assets/brand/
 
-  # Both fonts are SIL Open Font License; the licences are next to the files.
+  # All fonts are SIL Open Font License; the licences are next to the files.
   fonts:
     - family: Bagel
       fonts:
         - asset: assets/fonts/BagelFatOne.ttf
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-Medium.ttf
     - family: Bricolage
       fonts:
         - asset: assets/fonts/BricolageGrotesque-Regular.ttf

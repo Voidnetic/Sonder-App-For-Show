@@ -4,6 +4,8 @@ import '../data/api_client.dart';
 import '../data/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/time_format.dart';
+import '../utils/viewer_style.dart';
+import '../widgets/instant_camera.dart';
 import '../widgets/status_views.dart';
 import 'memories_gallery_screen.dart';
 
@@ -60,8 +62,17 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
   }
 
   void _explore() {
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => MemoriesGalleryScreen(moment: _moment)));
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => MemoriesGalleryScreen(moment: _moment, playReveal: _polaroid),
+      ),
+    );
   }
+
+  /// The Polaroid viewer is picked (Profile → Photo viewer): the camera stands in for the lock, and the
+  /// photos come out of it once the moment opens.
+  bool get _polaroid => ViewerStyleController.instance.polaroid;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +104,13 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
                     transitionBuilder: (Widget child, Animation<double> animation) {
                       return ScaleTransition(scale: animation, child: child);
                     },
-                    child: _isRevealed
+                    child: _polaroid
+                        ? const Padding(
+                            key: ValueKey('camera'),
+                            padding: EdgeInsets.only(bottom: 8),
+                            child: InstantCamera(width: 240),
+                          )
+                        : _isRevealed
                         ? Icon(Icons.lock_open_rounded, key: ValueKey("open"), size: 100, color: AppTheme.kTextPrimary)
                         : Icon(Icons.lock_rounded, key: ValueKey("closed"), size: 100, color: AppTheme.kTextPrimary),
                   ),
@@ -156,7 +173,7 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
                       decoration: AppTheme.sticker(AppTheme.kSoftMint, radius: 32),
                       child: Center(
                         child: Text(
-                          "EXPLORE MEMORIES ✨",
+                          _polaroid ? "DEVELOP THE PHOTOS 📸" : "EXPLORE MEMORIES ✨",
                           style: TextStyle(
                             color: AppTheme.kInk,
                             fontSize: 18,

@@ -8,13 +8,17 @@ import '../utils/time_format.dart';
 import '../widgets/safety_sheets.dart';
 import '../widgets/status_views.dart';
 import 'active_moment_screen.dart';
-import 'story_viewer_screen.dart';
+import 'photo_viewer.dart';
 
 /// All photos of an unlocked moment.
 class MemoriesGalleryScreen extends StatefulWidget {
   final Moment moment;
 
-  const MemoriesGalleryScreen({super.key, required this.moment});
+  /// Right after the reveal: opens the photos straight away, coming out of the camera one by one
+  /// (when the Polaroid viewer is picked in Profile → Photo viewer).
+  final bool playReveal;
+
+  const MemoriesGalleryScreen({super.key, required this.moment, this.playReveal = false});
 
   @override
   State<MemoriesGalleryScreen> createState() => _MemoriesGalleryScreenState();
@@ -33,6 +37,21 @@ class _MemoriesGalleryScreenState extends State<MemoriesGalleryScreen> {
   void initState() {
     super.initState();
     _memories = _fetch();
+    if (widget.playReveal) _memories.then(_playReveal, onError: (_) {});
+  }
+
+  void _playReveal(List<Memory> all) {
+    final photos = [
+      for (final m in all)
+        if (!m.hidden && !m.locked && m.imageUrl != null) m,
+    ];
+    if (photos.isEmpty || !mounted) return;
+    openPhotoViewer(context, moment: widget.moment, memories: photos, firstReveal: true, onOptions: _optionsFromViewer);
+  }
+
+  Future<void> _optionsFromViewer(Memory memory) async {
+    Navigator.pop(context); // back to the grid, where the change shows
+    await _photoActions(memory);
   }
 
   // Hidden photos come too, so the "Show hidden" switch needs no extra request.
@@ -127,24 +146,9 @@ class _MemoriesGalleryScreenState extends State<MemoriesGalleryScreen> {
     }
   }
 
-  /// Opens the story-style slideshow at [index] (of the photos currently shown).
-  Future<void> _openStory(List<Memory> memories, int index) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (context) => StoryViewerScreen(
-          moment: widget.moment,
-          memories: memories,
-          initialIndex: index,
-          onOptions: (memory) async {
-            Navigator.pop(context); // back to the grid, where the change shows
-            await _photoActions(memory);
-          },
-        ),
-      ),
-    );
-  }
+  /// Opens the photo viewer (Polaroid or story, as picked in Profile) at [index] of the photos shown.
+  Future<void> _openStory(List<Memory> memories, int index) =>
+      openPhotoViewer(context, moment: widget.moment, memories: memories, index: index, onOptions: _optionsFromViewer);
 
   /// Saves every photo you can see (not the ones you hid) to the Sonder album, one at a time.
   Future<void> _saveAll() async {

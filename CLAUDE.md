@@ -18,7 +18,7 @@ App ID: `com.mhcorps.sonder`.
 - Push only to branch `claude/wonderful-johnson-i2ajge`. Don't open PRs unless asked.
 
 ## Code layout
-- `lib/`: Flutter app (3.47.5). Widget tests in `test/widget_test.dart` (45 tests; run `flutter test`).
+- `lib/`: Flutter app (3.47.5). Widget tests in `test/widget_test.dart` (47 tests; run `flutter test`).
 - `backend/`: FastAPI + SQLAlchemy + PostgreSQL. SQL migrations in `backend/db/0*.sql` run on every start
   (01 schema, 02 demo seed, 03 accounts/safety, 04 push, 05 email codes, 06 groups/photos, 07 usernames).
 - `backend/scripts/e2e_groups.py`, `e2e_usernames.py`, `e2e_edit.py`: end-to-end checks against a local server on :8000
@@ -50,6 +50,10 @@ reveal time, invite more friends; the chat shows what changed); own photos visib
 when the timer ends the capsule stays on Home as **Ready to Open** until that person opens it, then moves
 to their **Past Vault** (per-person). Vault: leave a group (photos stay) or delete for everyone (creator
 only); **story-style slideshow** with emoji/comment replies that post into the chat with a thumbnail;
+**Polaroid viewer** (default: an instant camera drops in, each photo slides out
+and develops, drag to the next, double-tap ❤️, replies stick on the photo as notes and go to the chat,
+"Everyone's photos" grid; `polaroid_viewer_screen.dart`), with the story slideshow as the other choice in
+Profile → Photo viewer (`utils/viewer_style.dart`, opened through `screens/photo_viewer.dart`);
 hide photos from your own view; **save to gallery** (one photo or all, "Sonder" album). Photos upload at
 about 2560×1920 with location data removed. Safety: report, block. Themes: Light (default), Pastel Glow,
 Northern Lights, Aurora Blossom. App icon: "Stacked Polaroid, navy". Intro shutter animation.

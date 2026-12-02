@@ -14,9 +14,11 @@ import 'package:sonder_app/data/photo_store.dart';
 import 'package:sonder_app/data/upload_queue.dart';
 import 'package:sonder_app/main.dart';
 import 'package:sonder_app/screens/intro_splash.dart';
+import 'package:sonder_app/screens/polaroid_viewer_screen.dart';
 import 'package:sonder_app/screens/story_viewer_screen.dart';
 import 'package:sonder_app/theme/app_theme.dart';
 import 'package:sonder_app/utils/photo_saver.dart';
+import 'package:sonder_app/utils/viewer_style.dart';
 import 'package:sonder_app/widgets/aurora_sky.dart';
 
 // ----------------------------------------------------------------- fixtures
@@ -191,6 +193,7 @@ Future<TestApi> setUpApi(FakeBackend backend, {bool signedIn = true}) async {
   });
   final api = TestApi(backend.client);
   SonderApi.instance = api;
+  ViewerStyleController.instance.style.value = PhotoViewerStyle.polaroid; // the default
   UploadQueue.instance.stop();
   UploadQueue.instance = UploadQueue(store: MemoryPhotoStore(), retryDelays: const [Duration(milliseconds: 300)]);
   await api.restoreSession();
@@ -443,7 +446,12 @@ void main() {
     await tapAndSettle(tester, find.text('REVEAL'), 15);
     expect(backend.called('POST', '/api/moments/party/reveal'), isTrue);
     expect(find.text('THE MOMENT IS UNLOCKED!'), findsOneWidget);
-    await tapAndSettle(tester, find.text('EXPLORE MEMORIES ✨'));
+    // The photos come straight out of the camera (Polaroid viewer, the default); closing it shows them all.
+    await tapAndSettle(tester, find.text('DEVELOP THE PHOTOS 📸'), 15);
+    expect(find.byType(PolaroidViewerScreen), findsOneWidget);
+    await tester.pump(PolaroidViewerScreen.developTime);
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-close')));
+    expect(find.byType(PolaroidViewerScreen), findsNothing);
     expect(find.text('LAST NIGHT PARTY'), findsOneWidget);
     expect(find.text('Ali'), findsOneWidget); // photo card caption
 
@@ -632,6 +640,7 @@ void main() {
       return {...messageJson('r1', hassan, body['text'] as String), 'memory_id': body['memory_id']};
     };
     await setUpApi(backend);
+    ViewerStyleController.instance.style.value = PhotoViewerStyle.story; // picked in Profile → Photo viewer
     await startApp(tester);
     await tapAndSettle(tester, find.text('Moments'));
     await tapAndSettle(tester, find.text('University Farewell'));
@@ -680,6 +689,7 @@ void main() {
     ];
     backend.routes['GET /api/blocks'] = (_) => [];
     await setUpApi(backend);
+    ViewerStyleController.instance.style.value = PhotoViewerStyle.story;
     await startApp(tester);
     await tapAndSettle(tester, find.text('Moments'));
     await tapAndSettle(tester, find.text('University Farewell'));
@@ -696,6 +706,96 @@ void main() {
     expect(tester.widget<Text>(find.byKey(const Key('story-author'))).data, 'Ahmed');
     await tapAndSettle(tester, find.byKey(const Key('story-close')));
     expect(find.byType(StoryViewerScreen), findsNothing);
+  });
+
+  testWidgets('past vault: Polaroid prints with drag, reactions and reply notes that go to the chat', (tester) async {
+    usePhoneScreen(tester);
+    final backend = FakeBackend();
+    backend.routes['GET /api/moments/farewell/memories'] = (_) => [photoJson('p1', ali), photoJson('p2', ahmed)];
+    backend.routes['GET /api/moments/farewell/messages'] = (_) => [
+      {...messageJson('r1', ali, '🔥'), 'memory_id': 'p1'},
+      {...messageJson('r2', ali, 'what a night'), 'memory_id': 'p2'},
+    ];
+    backend.routes['POST /api/moments/farewell/messages'] = (req) {
+      final body = jsonDecode(req.body) as Map<String, dynamic>;
+      return {...messageJson('r9', hassan, body['text'] as String), 'memory_id': body['memory_id']};
+    };
+    await setUpApi(backend);
+    await startApp(tester);
+    await tapAndSettle(tester, find.text('Moments'));
+    await tapAndSettle(tester, find.text('University Farewell'));
+
+    await tapAndSettle(tester, find.byKey(const Key('photo-p1')));
+    expect(find.byType(PolaroidViewerScreen), findsOneWidget);
+    expect(find.text('Past Vault · 1 of 2'), findsOneWidget);
+    expect(find.text("Reply to Ali's photo…"), findsOneWidget);
+    // Earlier replies from the chat are on the photos: emoji as stickers, comments as notes.
+    expect(tester.widget<Text>(find.byKey(const Key('polaroid-stickers-p1'))).data, '🔥');
+
+    // A reaction sticks to the photo and goes to the chat, linked to it.
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-react-❤️')), 3);
+    expect(backend.lastBody('POST', '/api/moments/farewell/messages'), {'text': '❤️', 'memory_id': 'p1'});
+    expect(tester.widget<Text>(find.byKey(const Key('polaroid-stickers-p1'))).data, '🔥❤️');
+    expect(find.text('Sent ❤️ to the chat'), findsOneWidget);
+
+    // Double-tap for ❤️ (stays on this photo).
+    await tester.tap(find.byKey(const Key('polaroid-card-p1')));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.byKey(const Key('polaroid-card-p1')));
+    await settle(tester, 3);
+    expect(find.text('Past Vault · 1 of 2'), findsOneWidget);
+    expect(backend.requests.where((r) => r.method == 'POST').length, 2);
+
+    // A typed reply sticks on it like a note.
+    await tester.enterText(find.byKey(const Key('polaroid-reply-field')), 'best night ever');
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-send')), 3);
+    expect(backend.lastBody('POST', '/api/moments/farewell/messages'), {'text': 'best night ever', 'memory_id': 'p1'});
+    expect(find.text('best night ever'), findsOneWidget);
+    expect(find.text('YOU · JUST NOW'), findsOneWidget);
+    expect(find.text('Posted in the chat with the photo'), findsOneWidget);
+    expect(find.byKey(const Key('polaroid-toast-view')), findsOneWidget);
+
+    // Drag it away for the next one, which has Ali's earlier note on it.
+    await tester.drag(find.byKey(const Key('polaroid-card-p1')), const Offset(-300, 0));
+    await settle(tester, 8);
+    expect(find.text('Past Vault · 2 of 2'), findsOneWidget);
+    expect(find.text('what a night'), findsOneWidget);
+    expect(find.text("Reply to Ahmed's photo…"), findsOneWidget);
+
+    // Everyone's photos, filtered to one person; tapping one shows it big.
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-grid')));
+    expect(find.byKey(const Key('polaroid-everyone')), findsOneWidget);
+    expect(find.byKey(const Key('polaroid-thumb-p2')), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(Key('polaroid-chip-${ali['id']}')));
+    expect(find.byKey(const Key('polaroid-thumb-p2')), findsNothing);
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-thumb-p1')));
+    expect(find.byKey(const Key('polaroid-everyone')), findsNothing);
+    expect(find.text('Past Vault · 1 of 2'), findsOneWidget);
+
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-close')));
+    expect(find.byType(PolaroidViewerScreen), findsNothing);
+  });
+
+  testWidgets('profile: the photo viewer can be switched to the story slideshow', (tester) async {
+    final backend = FakeBackend();
+    backend.routes['GET /api/moments/farewell/memories'] = (_) => [photoJson('p1', ali)];
+    await setUpApi(backend);
+    await startApp(tester);
+
+    await tapAndSettle(tester, find.text('Profile'));
+    await tester.scrollUntilVisible(find.text('Photo viewer'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Polaroid'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Photo viewer'));
+    await tapAndSettle(tester, find.byKey(const Key('viewer-story')));
+    expect(find.text('Story'), findsOneWidget);
+    expect((await SharedPreferences.getInstance()).getString('photo_viewer'), 'story');
+
+    await tapAndSettle(tester, find.text('Moments'));
+    await tapAndSettle(tester, find.text('University Farewell'));
+    await tapAndSettle(tester, find.byKey(const Key('photo-p1')));
+    expect(find.byType(StoryViewerScreen), findsOneWidget);
+    expect(find.byType(PolaroidViewerScreen), findsNothing);
+    await tapAndSettle(tester, find.byKey(const Key('story-close')));
   });
 
   testWidgets('archive: the Past Vault lists opened capsules and opens their photos', (tester) async {
@@ -1509,14 +1609,14 @@ void main() {
     expect(find.text('Saved 2 photos to the Sonder album ✓'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
 
-    // From the slideshow.
+    // From the photo viewer.
     saved.clear();
     await tapAndSettle(tester, find.byKey(const Key('photo-p2')));
-    await tapAndSettle(tester, find.byKey(const Key('story-save')), 2);
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-save')), 2);
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await settle(tester, 2);
     expect(saved, ['sonder_p2']);
     expect(find.text('Saved to your gallery ✓'), findsOneWidget);
-    await tapAndSettle(tester, find.byKey(const Key('story-close')));
+    await tapAndSettle(tester, find.byKey(const Key('polaroid-close')));
   });
 }
