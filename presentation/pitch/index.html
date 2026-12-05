@@ -282,6 +282,47 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
 #burst .pol img{width:100%;height:230px;object-fit:cover;object-position:top;border-radius:6px}
 #s15 .startbtn{margin-top:28px;font:800 22px var(--body);padding:14px 22px;border-radius:18px;background:var(--sun);color:var(--ink);border:3px solid #11163A;box-shadow:5px 5px 0 #11163A}
 
+
+/* v4: bigger type, and cards that belong to the golden-hour night (tinted glass instead of pale paper) */
+.sticker{--acc:var(--sun);background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 30%,#262B5A),color-mix(in srgb,var(--acc) 12%,#171B40));border:2.5px solid color-mix(in srgb,var(--acc) 80%,#11163A);box-shadow:6px 6px 0 #090C20,0 18px 44px rgba(5,7,20,.35);color:#FFF6E8}
+.sticker small,.sticker p,.sticker em,.sticker h3 small{color:#DCD8F2!important}
+#sIdea .why span,#s5 .tagpill,#s11 .chips span,#s12 .who span{background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 30%,#262B5A),color-mix(in srgb,var(--acc) 12%,#171B40))}
+/* the few solid highlights stay bright, with dark text */
+#sIdea .so,#s3 .stamp,#s5 .b1,#s5 .b2{color:var(--ink);border-color:#11163A}
+#s5 .b2{background:var(--mint)}
+#s6 .st.done{background:color-mix(in srgb,var(--mint) 18%,#1D2250);color:#FFF6E8;border-color:color-mix(in srgb,var(--mint) 70%,#11163A)}#s6 .st.done b{color:var(--mint)}
+#s8 .fc h3,#s12 .tier h3,#s14 .ph h3{color:#FFF6E8}
+#s8 .fc .ic{filter:drop-shadow(0 6px 12px rgba(0,0,0,.3))}
+#s8 .fc h3:after,#s14 .ph h3:after{content:"";display:block;width:84px;height:6px;border-radius:3px;background:var(--acc);margin-top:14px}
+#s13 .nums b{color:color-mix(in srgb,var(--acc) 85%,#fff)}
+#s14 .ph em{color:var(--acc)!important}
+#s10 .node{box-shadow:5px 5px 0 #090C20}
+#s10 .node.sel{border-color:#fff}
+#s11 .lock{background:#141836}
+#cal{background:#141836}
+#roll .track i{filter:saturate(.75) brightness(.85)}
+
+/* type scale: everything a step bigger so it reads from the back of the room */
+.kicker{font-size:22px}
+.expl,#s5 .side p.expl{font-size:29px;line-height:1.42}
+#s1 .names,#s15 .end .names{font-size:27px}
+#s2 .src{font-size:20px}#s2 .hint{font-size:23px}
+#sIdea .expl{font-size:27px;max-width:740px}#sIdea .why h4{font-size:26px}#sIdea .why span{font-size:22px}#sIdea .so{font-size:26px}
+#cal .hd{font-size:22px}#cal .ft{font-size:22px}
+#s3 .facts div{font-size:29px;padding:16px 24px}#s3 .facts small{font-size:23px}
+#s4 .lead{font-size:32px}
+#s6 .st h3{font-size:31px}#s6 .st p{font-size:22px}
+#s7 .left p{font-size:26px}#s7 .what{font-size:25px}#s7 .what b{font-size:18px}
+#s7 .jump{top:110px;gap:8px}#s7 .jump button{font-size:20px;padding:9px 16px}
+#s7 .toast{font-size:20px}
+#s8 .fc p{font-size:29px}#s8 .count{font-size:24px}
+#s9 .desc{font-size:28px}#s9 .tbtns button{font-size:26px}
+#s10 .node h3{font-size:26px}#s10 .node p{font-size:19px}#s10 .info{font-size:27px}#s10 .trace{font-size:23px}
+#s11 .chips span{font-size:23px}#s11 .lock{font-size:24px}#s11 .tgl button{font-size:20px}
+#s12 .who span{font-size:24px}#s12 .tier ul{font-size:25px}#s12 .tier h3 small{font-size:22px}
+#s13 .nums span{font-size:27px}#s13 .nums small{font-size:21px}#s13 .live{font-size:27px}
+#s14 .ph ul{font-size:26px}#s14 .ph em{font-size:20px}
+#count{font-size:17px}
 #s10 .info,#s15 .names,#s15 .kicker,#s15 .end p,#s13 .live{text-shadow:0 2px 10px rgba(15,19,48,.95),0 0 3px rgba(15,19,48,.9)}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0s!important;transition-delay:0s!important}}
 </style>
@@ -325,9 +366,9 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
     <div class="pad"><div class="kicker">The problem</div><h2 style="font-size:76px;margin-bottom:12px">We capture everything.<br>We relive almost nothing.</h2>
       <p class="expl" style="max-width:740px">After an event, everyone dumps their photos into a group chat or a shared album, and the surprise is gone within minutes.</p>
       <div class="facts">
-        <div class="sticker" style="background:var(--peach)" data-show="1">Posted the second it's taken<small>We perform moments for an audience instead of living them.</small></div>
-        <div class="sticker" style="background:var(--lav)" data-show="2">Scattered across everyone's phones<small>The best shots of the trip sit in someone else's camera roll, forever.</small></div>
-        <div class="sticker" style="background:var(--mintl)" data-show="3">No anticipation left<small>Instant everything took away the excitement of waiting to see.</small></div>
+        <div class="sticker" style="--acc:#FFB26B" data-show="1">Posted the second it's taken<small>We perform moments for an audience instead of living them.</small></div>
+        <div class="sticker" style="--acc:var(--peri)" data-show="2">Scattered across everyone's phones<small>The best shots of the trip sit in someone else's camera roll, forever.</small></div>
+        <div class="sticker" style="--acc:var(--mint)" data-show="3">No anticipation left<small>Instant everything took away the excitement of waiting to see.</small></div>
       </div></div>
     <div id="roll"><div class="track"></div></div>
     <div class="stamp sticker" data-show="3">Never looked at again</div>
@@ -356,13 +397,13 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
   <section class="slide" id="s6" data-speaker="Speaker 1" data-steps="3">
     <div class="pad"><div class="kicker">How it works</div><h2 style="font-size:58px;max-width:820px">Four steps from a night out<br>to a shared reveal</h2></div>
     <div class="steps">
-      <div class="st"><b>1</b><div><h3>Create a capsule</h3><p>Name it, invite friends (they accept or decline), and choose when it unlocks.</p></div></div>
+      <div class="st"><b>1</b><div><h3>Create a capsule</h3><p>Name it, invite friends (they accept or decline), and pick when it opens. Plans change? Edit it until it opens.</p></div></div>
       <div class="st"><b>2</b><div><h3>Capture together</h3><p>Everyone adds photos with the in-app camera. Others only see a locked card and a count.</p></div></div>
       <div class="st"><b>3</b><div><h3>Count down</h3><p>Chat in the Hangout, see who's here and who's typing while the timer runs.</p></div></div>
-      <div class="st"><b>4</b><div><h3>Reveal</h3><p>The capsule says Ready to Open. Tap it and everyone's photos appear at once.</p></div></div>
+      <div class="st"><b>4</b><div><h3>Reveal</h3><p>Tap Ready to Open: an instant camera brings out everyone's photos, developing like film.</p></div></div>
     </div>
     <div class="phone"><div class="screen" id="s6screen"><img src="img/r-home.jpg" alt="Sonder app screen"></div></div>
-    <aside class="notes"><b>Speaker 1.</b> Press → to move through the steps; the phone follows. 1) Create a capsule and invite friends, who accept the invite. 2) Capture: photos are locked on the server, even your own friends can't peek. 3) Count down with the live chat. 4) When the time's up it says Ready to Open, and you open it together.</aside>
+    <aside class="notes"><b>Speaker 1.</b> Press → to move through the steps; the phone follows. 1) Create a capsule and invite friends, who accept the invite. 2) Capture: photos are locked on the server, even your own friends can't peek. 3) Count down with the live chat. 4) When the time's up it says Ready to Open. Tap it and the Sonder camera brings the photos out one by one, developing like real film. Step 1 also mentions editing: the creator can rename it, move the reveal time or invite more friends before it opens.</aside>
   </section>
 
   <!-- 7 DEMO -->
@@ -371,14 +412,14 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
     <div class="phone"><div class="screen" id="demoScreen"><img id="demoImg" src="img/login.jpg" alt="Sonder app screen"></div></div>
     <div class="toast" id="demoToast"></div>
     <div class="jump" id="demoJump"></div>
-    <aside class="notes"><b>Speaker 1.</b> Click through live: Log in → Home (the invite, Ready to Open) → tap Ready to Open → the slideshow → back → Moments tab → Road Trip → the gallery → the chat icon (photo replies with reactions) → Profile → Account. The buttons on the right jump straight to a screen if you get lost. Read the box on the left as you go: it explains each screen. Finish with: "Over to my partner to show what makes it special."</aside>
+    <aside class="notes"><b>Speaker 1.</b> Click through live: Log in → Home → tap Ready to Open → Develop the photos (the camera) → the Polaroid prints: tap the reply box to show a reply note, tap the grid icon for Everyone's photos. Then A locked capsule → the pencil to Edit it. Finish on Photo viewer setting → Polaroid or Story. The buttons on the right jump straight to a screen if you get lost. Read the box on the left as you go: it explains each screen. Finish with: "Over to my partner to show what makes it special."</aside>
   </section>
 
   <!-- 8 FEATURES -->
-  <section class="slide" id="s8" data-speaker="Speaker 2" data-steps="5" data-trans="iris">
-    <div class="side"><div class="kicker">Why people will love it</div><h2>Built for real friend groups</h2><p class="expl" style="font-size:22px">Six things a shared album or a group chat can't do.</p><p class="count" id="fcount">1 / 6</p></div>
+  <section class="slide" id="s8" data-speaker="Speaker 2" data-steps="6" data-trans="iris">
+    <div class="side"><div class="kicker">Why people will love it</div><h2>Built for real friend groups</h2><p class="expl">Seven things a shared album or a group chat can't do.</p><p class="count" id="fcount">1 / 7</p></div>
     <div class="deck" id="fdeck"></div>
-    <aside class="notes"><b>Speaker 2.</b> Flick through with →. 1) Hidden until the reveal, enforced by the server. 2) Works with no signal: photos save on the phone and upload later. 3) Live together: "here now", typing, chat. 4) The reveal as a story: swipe, react, comment, all linked in the chat. 5) Keep forever: save to your gallery in one tap. 6) Safe by design: invites you accept, report and block, delete your account any time.</aside>
+    <aside class="notes"><b>Speaker 2.</b> Flick through with →. 1) Hidden until the reveal, enforced by the server. 2) Works with no signal: photos save on the phone and upload later. 3) Live together: "here now", typing, chat. 4) The reveal: an instant camera brings each photo out and it develops like film; double-tap for a heart, and replies stick on the photo and go to the chat. Anyone who prefers the old story slideshow can switch in Profile. 5) Plans change: the creator can rename it, move the reveal time or invite more friends before it opens. 6) Keep forever: save to your gallery in one tap. 7) Safe by design: invites you accept, report and block, delete your account any time.</aside>
   </section>
 
   <!-- 9 THEMES -->
@@ -394,7 +435,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
 
   <!-- 10 TECH -->
   <section class="slide" id="s10" data-speaker="Speaker 2">
-    <div class="pad"><div class="kicker">Under the hood</div><h2 style="font-size:84px;margin-bottom:10px">Built like a real product</h2><p class="expl" style="max-width:600px;font-size:22px">The app, our own server, and cloud services for photos, notifications and email. Click any part.</p></div>
+    <div class="pad"><div class="kicker">Under the hood</div><h2 style="font-size:84px;margin-bottom:10px">Built like a real product</h2><p class="expl" style="max-width:1000px">The app, our own server, and cloud services for photos, notifications and email. Click any part.</p></div>
     <svg viewBox="0 0 1600 900" aria-label="How the app, server, database, photo storage, notifications and email connect">
       <g stroke="#4A5196" stroke-width="3" fill="none" stroke-dasharray="8 8">
         <path id="p-app-api" d="M370 375 L700 375"/><path id="p-api-db" d="M950 375 L1240 245"/><path id="p-api-r2" d="M950 375 L1240 425"/>
@@ -402,13 +443,13 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
       </g>
       <g id="packets"></g>
     </svg>
-    <div class="node sticker" data-n="app" style="left:120px;top:330px;background:var(--sun)"><h3>📱 Sonder app</h3><p>Flutter · Android &amp; iPhone</p></div>
-    <div class="node sticker" data-n="api" style="left:700px;top:330px;background:var(--peach)"><h3>⚡ Sonder server</h3><p>FastAPI on Railway</p></div>
-    <div class="node sticker" data-n="db" style="left:1240px;top:200px;background:var(--lav)"><h3>🗄️ Database</h3><p>PostgreSQL</p></div>
-    <div class="node sticker" data-n="r2" style="left:1240px;top:380px;background:var(--mintl)"><h3>🖼️ Photo vault</h3><p>Cloudflare R2</p></div>
-    <div class="node sticker" data-n="fcm" style="left:700px;top:560px;background:var(--pink)"><h3>🔔 Notifications</h3><p>Firebase</p></div>
-    <div class="node sticker" data-n="mail" style="left:1240px;top:560px;background:#E1F5FE"><h3>✉️ Email codes</h3><p>Gmail API</p></div>
-    <div class="node sticker" data-n="gh" style="left:120px;top:560px;background:#fff"><h3>🛠️ Auto builds</h3><p>GitHub Actions</p></div>
+    <div class="node sticker" data-n="app" style="left:120px;top:330px;--acc:var(--sun)"><h3>📱 Sonder app</h3><p>Flutter · Android &amp; iPhone</p></div>
+    <div class="node sticker" data-n="api" style="left:700px;top:330px;--acc:#FFB26B"><h3>⚡ Sonder server</h3><p>FastAPI on Railway</p></div>
+    <div class="node sticker" data-n="db" style="left:1240px;top:200px;--acc:var(--peri)"><h3>🗄️ Database</h3><p>PostgreSQL</p></div>
+    <div class="node sticker" data-n="r2" style="left:1240px;top:380px;--acc:var(--mint)"><h3>🖼️ Photo vault</h3><p>Cloudflare R2</p></div>
+    <div class="node sticker" data-n="fcm" style="left:700px;top:560px;--acc:#FF8FB8"><h3>🔔 Notifications</h3><p>Firebase</p></div>
+    <div class="node sticker" data-n="mail" style="left:1240px;top:560px;--acc:#7CC8F5"><h3>✉️ Email codes</h3><p>Gmail API</p></div>
+    <div class="node sticker" data-n="gh" style="left:120px;top:560px;--acc:#C9C6E8"><h3>🛠️ Auto builds</h3><p>GitHub Actions</p></div>
     <p class="info" id="techInfo">Click any part to see what it does, or trace a photo's journey.</p>
     <button class="trace" id="traceBtn" type="button">▶ Trace a photo</button>
     <aside class="notes"><b>Speaker 2.</b> "This isn't a mock-up, it's a live system." Click Trace a photo: it travels from the app to our server, which stores it in a private photo vault, and nobody gets a link to it until the capsule unlocks. Click nodes to explain: notifications for invites and unlocks, email codes for verification and password reset, and every change we make builds the Android and iPhone apps automatically. If asked why it isn't Firebase like in the design document: "We moved to our own server so we fully control the lock: the server never gives out a photo link before the unlock time. The AI features and the early-unlock vote are on our roadmap."</aside>
@@ -428,11 +469,11 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
   <section class="slide" id="s12" data-speaker="Speaker 2">
     <div class="pad"><div class="kicker">Who it's for</div><h2 style="font-size:80px">Every moment<br>worth waiting for</h2>
       <p class="expl" style="max-width:720px;margin-bottom:22px">Young, smartphone-first people who go to events together and want every perspective in one place.</p>
-      <div class="who"><span class="sticker" style="background:var(--peach)">👯 Friend groups &amp; cousins</span><span class="sticker" style="background:var(--lav)">🎓 University fests &amp; trips</span><span class="sticker" style="background:var(--mintl)">🎂 Birthdays</span><span class="sticker" style="background:var(--pink)">💍 Weddings</span><span class="sticker" style="background:#E1F5FE">🎵 Concerts</span><span class="sticker" style="background:var(--sun)">🎉 Nights out</span></div>
+      <div class="who"><span class="sticker" style="--acc:#FFB26B">👯 Friend groups &amp; cousins</span><span class="sticker" style="--acc:var(--peri)">🎓 University fests &amp; trips</span><span class="sticker" style="--acc:var(--mint)">🎂 Birthdays</span><span class="sticker" style="--acc:#FF8FB8">💍 Weddings</span><span class="sticker" style="--acc:#7CC8F5">🎵 Concerts</span><span class="sticker" style="--acc:var(--sun)">🎉 Nights out</span></div>
       </div>
     <div class="tiers">
-      <div class="tier sticker" style="background:var(--paper)"><h3>Free for everyone</h3><ul><li>Every feature, free</li><li>No ads, no in-app purchases</li><li>Grows by friends inviting friends</li></ul></div>
-      <div class="tier sticker" style="background:var(--lav)"><h3>Ideas for later <small>if it takes off</small></h3><ul><li>Printed photo books of a reveal</li><li>Event capsules for weddings and university fests</li></ul></div>
+      <div class="tier sticker" style="--acc:var(--sun)"><h3>Free for everyone</h3><ul><li>Every feature, free</li><li>No ads, no in-app purchases</li><li>Grows by friends inviting friends</li></ul></div>
+      <div class="tier sticker" style="--acc:var(--peri)"><h3>Ideas for later <small>if it takes off</small></h3><ul><li>Printed photo books of a reveal</li><li>Event capsules for weddings and university fests</li></ul></div>
     </div>
     <aside class="notes"><b>Speaker 2.</b> "Our audience: friend groups and cousins, university students at fests and trips, and people at weddings and concerts." Sonder is completely free: no ads and no in-app purchases. If it grows, there are ideas for later, like printed photo books of a reveal and event capsules for weddings and fests.</aside>
   </section>
@@ -441,22 +482,22 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
   <section class="slide" id="s13" data-speaker="Speaker 2">
     <div class="pad"><div class="kicker">It's real</div><h2 style="font-size:84px;margin-bottom:10px">Built, tested, running</h2><p class="expl" style="max-width:1000px">Everything in this presentation works today, and automated tests check it every time we change the code.</p></div>
     <div class="nums">
-      <div class="sticker" style="background:var(--sun)"><b data-to="43">0</b><span>app tests</span><small>run on every change</small></div>
-      <div class="sticker" style="background:var(--peach)"><b data-to="59">0</b><span>server checks</span><small>end-to-end, real database</small></div>
-      <div class="sticker" style="background:var(--mintl)"><b data-to="2">0</b><span>platforms</span><small>Android &amp; iPhone, built automatically</small></div>
-      <div class="sticker" style="background:var(--lav)"><b data-to="4">0</b><span>themes</span><small>hand-made, switch any time</small></div>
+      <div class="sticker" style="--acc:var(--sun)"><b data-to="47">0</b><span>app tests</span><small>run on every change</small></div>
+      <div class="sticker" style="--acc:#FFB26B"><b data-to="76">0</b><span>server checks</span><small>end-to-end, real database</small></div>
+      <div class="sticker" style="--acc:var(--mint)"><b data-to="2">0</b><span>platforms</span><small>Android &amp; iPhone, built automatically</small></div>
+      <div class="sticker" style="--acc:var(--peri)"><b data-to="4">0</b><span>themes</span><small>hand-made, switch any time</small></div>
     </div>
     <p class="live">Live server · real photo storage · email codes · push notifications</p>
-    <aside class="notes"><b>Speaker 2.</b> "Everything you've seen is working today." The numbers are real: 43 automated app tests and 59 end-to-end server checks run against a real database. "It runs on a live server, and every time we change the code, new Android and iPhone builds are made automatically."</aside>
+    <aside class="notes"><b>Speaker 2.</b> "Everything you've seen is working today." The numbers are real: 47 automated app tests and 76 end-to-end server checks run against a real database. "It runs on a live server, and every time we change the code, new Android and iPhone builds are made automatically."</aside>
   </section>
 
   <!-- 14 NEXT -->
   <section class="slide" id="s14" data-speaker="Speaker 2">
     <div class="pad"><div class="kicker">What's next</div><h2 style="font-size:84px;margin-bottom:10px">Where Sonder goes from here</h2><p class="expl">Built in stages, as planned in the System Evolution part of our design document.</p></div>
     <div class="road">
-      <div class="ph sticker" style="background:var(--mintl)"><em>Now</em><h3>Testing</h3><ul><li>Android app with friends</li><li>iPhone build</li><li>Live server</li></ul></div>
-      <div class="ph sticker" style="background:var(--sun)"><em>Next</em><h3>Launch</h3><ul><li>Google Play &amp; App Store</li><li>Early-unlock group vote</li><li>Our own domain &amp; email</li></ul></div>
-      <div class="ph sticker" style="background:var(--peach)"><em>Later</em><h3>Grow</h3><ul><li>Video &amp; voice memories</li><li>Public Moments at uni fests</li><li>AI captions &amp; highlight reels</li><li>Printed photo books</li></ul></div>
+      <div class="ph sticker" style="--acc:var(--mint)"><em>Now</em><h3>Testing</h3><ul><li>Android app with friends</li><li>iPhone build &amp; live server</li><li>New: Polaroid reveal</li><li>New: edit a capsule</li></ul></div>
+      <div class="ph sticker" style="--acc:var(--sun)"><em>Next</em><h3>Launch</h3><ul><li>Google Play &amp; App Store</li><li>Early-unlock group vote</li><li>Our own domain &amp; email</li></ul></div>
+      <div class="ph sticker" style="--acc:#FFB26B"><em>Later</em><h3>Grow</h3><ul><li>Video &amp; voice memories</li><li>Public Moments at uni fests</li><li>AI captions &amp; highlight reels</li><li>Printed photo books</li></ul></div>
     </div>
     <aside class="notes"><b>Speaker 2.</b> Now: real people are testing it. Next: Play Store and App Store, the early-unlock vote from our design document, and our own email domain. Later: video and voice memories, public Moments for university fests, AI captions and highlight reels, and printed photo books.</aside>
   </section>
@@ -518,7 +559,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
   { const g = $('#cal .g'), pal = ['#FFD84D', '#FF8E6E', '#6FD3A8', '#8E9CFF', '#FFE5B4', '#FFD9E6', '#E0F8E6', '#E6E6FA'];
     for (let d = 1; d <= 30; d++) { const i = document.createElement('i'); i.innerHTML = `<em>${d}</em>📩`; i.style.setProperty('--bg', `linear-gradient(${(d * 53) % 360}deg,${pal[d % 8]},${pal[(d * 3 + 1) % 8]})`); i.style.transitionDelay = (d * 25) + 'ms'; g.appendChild(i); } }
   // 6: how-it-works screens
-  const howScreens = ['r-home', 'moment', 'chat', 'ready'];
+  const howScreens = ['r-home', 'moment', 'chat', 'pol-photo'];
   function swapScreen(el, name) {
     const old = el.querySelector('img'); if (old && old.src.endsWith(`/${name}.jpg`)) return;
     const img = new Image(); img.src = `img/${name}.jpg`; img.alt = 'Sonder app screen'; img.style.transform = 'translateX(102%)'; el.appendChild(img);
@@ -529,14 +570,23 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
   const screens = {
     login:{label:'Log in', d:'Log in with your email or username. New accounts confirm their email with a 6-digit code.', hs:[[7, 53, 88, 8, 'home']]},
     home:{img:'r-home', label:'Home', d:'Your capsules, invites to accept or decline, and anything that is Ready to Open.', hs:[[7, 75, 35, 11, 'ready'], [51, 44, 38, 7, 'moment', 'Joined the capsule 🎉'], [55, 92, 12, 8, 'vault'], [78, 92, 12, 8, 'profile']]},
-    ready:{label:'Ready to Open', d:'The timer has ended. The capsule waits here until you open it, so nobody misses the reveal.', hs:[[7, 60, 86, 17, 'story', 'Opening the capsule ✨'], [7, 40, 86, 12, 'story'], [9, 92, 12, 8, 'home'], [55, 92, 12, 8, 'vault'], [78, 92, 12, 8, 'profile']]},
-    moment:{label:'A locked capsule', d:'The countdown, who is here now, and your own photos. Everyone else\'s stay hidden.', hs:[[2, 1, 10, 6, 'home'], [50, 9, 43, 7, 'chat']]},
+    ready:{label:'Ready to Open', d:'The timer has ended. The capsule waits here until you open it, so nobody misses the reveal.', hs:[[7, 60, 86, 17, 'reveal', 'Opening the capsule ✨'], [7, 40, 86, 12, 'reveal'], [9, 92, 12, 8, 'home'], [55, 92, 12, 8, 'vault'], [78, 92, 12, 8, 'profile']]},
+    moment:{label:'A locked capsule', d:'The countdown, who is here now, and your own photos. Everyone else\'s stay hidden.', hs:[[2, 1, 10, 6, 'home'], [50, 9, 43, 7, 'chat'], [86, 0, 14, 6, 'edit']]},
     chat:{label:'Live chat', d:'The Hangout: a live group chat for this capsule, with "here now" and typing indicators.', hs:[[2, 1, 10, 6, 'home'], [7, 9, 41, 7, 'moment']]},
     vault:{img:'r-vault', label:'Past Vault', d:'Opened capsules move here. Leave a group, or delete it for everyone if you created it.', hs:[[7, 21, 87, 17, 'gallery'], [9, 92, 12, 8, 'home'], [78, 92, 12, 8, 'profile']]},
-    gallery:{img:'r-gallery', label:'Revealed photos', d:'Everyone\'s photos together. Save one, or all of them, to your phone\'s gallery.', hs:[[3, 9, 45, 27, 'story'], [51, 9, 46, 27, 'story'], [90, 1, 9, 6, 'replies'], [78, 1, 10, 6, null, 'Saved 6 photos to your gallery ✓'], [1, 1, 10, 6, 'vault']]},
-    story:{img:'r-story', label:'Slideshow', d:'The reveal plays like a story. React or comment and it is posted in the chat with the photo.', hs:[[89, 2, 10, 6, 'gallery'], [20, 85, 60, 6, null, 'Sent ❤️ to the chat'], [50, 15, 50, 65, 'gallery']]},
+    gallery:{img:'r-gallery', label:'Revealed photos', d:'Everyone\'s photos together. Save one, or all of them, to your phone\'s gallery.', hs:[[3, 9, 45, 27, 'polphoto'], [51, 9, 46, 27, 'polphoto'], [90, 1, 9, 6, 'replies'], [78, 1, 10, 6, null, 'Saved 6 photos to your gallery ✓'], [1, 1, 10, 6, 'vault']]},
+    reveal:{img:'pol-reveal', label:'The reveal', d:'The capsule unlocks. Tap Develop the photos and the Sonder camera brings them out one by one.', hs:[[5, 67, 90, 12, 'polcam', '📸 Developing…'], [0, 0, 14, 6, 'home']]},
+    polcam:{img:'pol-camera', label:'Out of the camera', d:'Each photo slides out of an instant camera and develops from the middle, like real film. Shake to speed it up.', hs:[[3, 7, 94, 66, 'polphoto'], [8, 84, 80, 7, 'polphoto', '👋 Shake!']]},
+    polphoto:{img:'pol-photo', label:'Polaroid reveal', d:'Big prints, one at a time. Drag one away for the next, double-tap for ❤️, or reply under the photo.', hs:[[3, 92, 75, 6, 'polnote', 'Reply posted in the chat 💬'], [3, 7, 94, 66, 'polheart'], [64, 0, 11, 6, 'everyone'], [0, 0, 12, 6, 'gallery']]},
+    polnote:{img:'pol-note', label:'Reply notes', d:'Your reply sticks on the photo like a note, and it is posted in the chat with the photo attached.', hs:[[66, 76, 16, 5, 'replies'], [3, 7, 94, 66, 'polheart'], [64, 0, 11, 6, 'everyone'], [0, 0, 12, 6, 'gallery']]},
+    polheart:{img:'pol-heart', label:'Double-tap ❤️', d:'Double-tap a photo for a big heart. Reactions stay on the photo and go to the chat too.', hs:[[64, 0, 11, 6, 'everyone'], [3, 7, 94, 66, 'polnote'], [0, 0, 12, 6, 'gallery']]},
+    everyone:{img:'pol-everyone', label:"Everyone's photos", d:'Every photo at once, with a button for each friend to see just the ones they took.', hs:[[3, 19, 45, 28, 'polphoto'], [51, 19, 46, 28, 'polphoto'], [3, 47, 45, 27, 'polphoto'], [51, 47, 46, 27, 'polphoto'], [0, 0, 100, 8, 'polphoto']]},
+    settings:{img:'settings', label:'Photo viewer setting', d:'Profile → Photo viewer: keep the Polaroid reveal (the default) or switch to the story slideshow.', hs:[[5, 84, 90, 6, 'viewer'], [17, 93, 14, 7, 'home'], [5, 70, 90, 12, 'viewer']]},
+    viewer:{img:'viewer', label:'Polaroid or Story', d:'Two ways to open a capsule. Polaroid is the default; Story plays the photos full screen by itself.', hs:[[3, 88, 94, 10, 'story'], [3, 76, 94, 11, 'polphoto'], [0, 0, 100, 60, 'settings']]},
+    edit:{img:'edit', label:'Edit a capsule', d:'Before it opens, the creator can rename it, change the reveal time or invite more friends. The chat shows what changed.', hs:[[0, 0, 14, 6, 'moment'], [5, 79, 90, 10, 'moment', 'Moment updated ✓'], [5, 33, 90, 22, null, 'Ahmed invited ✓']]},
+    story:{img:'r-story', label:'Story style', d:'The other way to open a capsule: a full-screen slideshow that plays by itself. Reactions and comments go to the chat too.', hs:[[89, 2, 10, 6, 'gallery'], [20, 85, 60, 6, null, 'Sent ❤️ to the chat'], [50, 15, 50, 65, 'gallery']]},
     replies:{img:'r-replies', label:'Photo replies', d:'Replies show up in the chat with a thumbnail, so every comment stays linked to its photo.', hs:[[1, 1, 10, 6, 'gallery'], [2, 7, 30, 25, 'story']]},
-    profile:{label:'Profile', d:'Your stats, your theme, and your account settings.', hs:[[8, 10, 87, 18, 'account'], [9, 92, 12, 8, 'home'], [55, 92, 12, 8, 'vault']]},
+    profile:{label:'Profile', d:'Your stats, your friends, and your settings: theme, photo viewer and account.', hs:[[8, 10, 87, 18, 'account'], [5, 85, 90, 6, 'settings'], [9, 92, 12, 8, 'home'], [55, 92, 12, 8, 'vault']]},
     account:{label:'Account', d:'Change your name, username, email or password, or delete your account.', hs:[[1, 1, 10, 6, 'profile']]}
   };
   const demoScreen = $('#demoScreen'), demoImg = $('#demoImg'), toast = $('#demoToast'), jump = $('#demoJump');
@@ -553,7 +603,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
     if (msg) showToast(msg);
   }
   function showToast(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 1800); }
-  ['login', 'home', 'ready', 'story', 'vault', 'gallery', 'replies', 'moment', 'profile'].forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.s = k; b.textContent = screens[k].label; b.addEventListener('click', e => { e.stopPropagation(); demoGo(k); }); jump.appendChild(b); });
+  ['login', 'home', 'ready', 'reveal', 'polphoto', 'everyone', 'gallery', 'moment', 'edit', 'settings', 'vault'].forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.s = k; b.textContent = screens[k].label; b.addEventListener('click', e => { e.stopPropagation(); demoGo(k); }); jump.appendChild(b); });
   demoGo('login');
 
   // 8: feature sticker stack
@@ -561,14 +611,15 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-web
     ['🔒', 'Hidden until the reveal', 'Not even the person who made the capsule can peek. The server keeps every photo locked until the countdown ends.', 'var(--sun)', 'moment'],
     ['📴', 'Works with no signal', 'Festival, mountain, flight mode: photos save instantly and upload by themselves when you\'re back online.', 'var(--mintl)', null],
     ['💬', 'Live, together', 'See who\'s in the capsule right now, who\'s typing, and chat while the timer runs.', 'var(--lav)', 'chat'],
-    ['🎞️', 'The reveal is a story', 'Swipe through everyone\'s photos, tap an emoji or comment, and it lands in the chat with the photo attached.', 'var(--peach)', 'r-story'],
+    ['📸', 'Out of the camera', 'Each photo slides out of an instant camera and develops like film. Double-tap for ❤️; replies stick on the photo. Prefer stories? One switch in Profile.', 'var(--peach)', 'pol-note'],
+    ['✏️', 'Plans change?', 'Until it opens, the creator can rename the capsule, move the reveal time or invite more friends. The chat shows what changed.', 'var(--coral)', 'edit'],
     ['⬇️', 'Keep it forever', 'Save one photo or the whole capsule to your gallery, in a Sonder album, at full quality.', 'var(--pink)', 'r-gallery'],
     ['🛡️', 'Safe by design', 'Invites you choose to accept, report and block, and delete your account any time.', '#E1F5FE', 'account']
   ];
   const fdeck = $('#fdeck');
-  feats.forEach(([ic, t, d, bg, img], k) => { const c = document.createElement('div'); c.className = 'fc sticker'; c.style.background = bg; c.innerHTML = `<div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p>` + (img ? `<div class="phone"><div class="screen"><img src="img/${img}.jpg" alt="Sonder app screen"></div></div>` : ''); if (img) c.querySelector('p').style.maxWidth = '470px'; fdeck.appendChild(c); });
+  feats.forEach(([ic, t, d, bg, img], k) => { const c = document.createElement('div'); c.className = 'fc sticker'; c.style.setProperty('--acc', ({'var(--sun)':'var(--sun)','var(--mintl)':'var(--mint)','var(--lav)':'var(--peri)','var(--peach)':'#FFB26B','var(--pink)':'#FF8FB8','#E1F5FE':'#7CC8F5'})[bg] || bg); c.innerHTML = `<div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p>` + (img ? `<div class="phone"><div class="screen"><img src="img/${img}.jpg" alt="Sonder app screen"></div></div>` : ''); if (img) c.querySelector('p').style.maxWidth = '470px'; fdeck.appendChild(c); });
   function featRender(i) {
-    [...fdeck.children].forEach((c, k) => { const dpt = k - i; c.classList.toggle('fly', dpt < 0); c.style.zIndex = 100 - k; if (dpt >= 0) c.style.transform = `translate(${dpt * 14}px,${dpt * 16}px) rotate(${[0, -2.5, 2, -1.5, 2.5, -2][k] + dpt * 1.2}deg) scale(${1 - dpt * .02})`; });
+    [...fdeck.children].forEach((c, k) => { const dpt = k - i; c.classList.toggle('fly', dpt < 0); c.style.zIndex = 100 - k; if (dpt >= 0) c.style.transform = `translate(${dpt * 14}px,${dpt * 16}px) rotate(${[0, -2.5, 2, -1.5, 2.5, -2, 1.5][k] + dpt * 1.2}deg) scale(${1 - dpt * .02})`; });
     $('#fcount').textContent = `${i + 1} / ${feats.length}`;
   }
 

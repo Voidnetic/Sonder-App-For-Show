@@ -63,12 +63,12 @@ capsule for everyone.
 
 ## Presentation (university project, 2 presenters)
 Interactive pitch deck, "golden hour" look from the app icon: `presentation/pitch/index.html`
-(published privately at https://claude.ai/artifact/DptyyPSgFWVAUXtZzKYnvR). 15 slides; Speaker 1 does
-1–7 (story + live tappable demo), Speaker 2 does 8–15 (features, themes, tech, trust, business model,
-proof, roadmap, countdown finale). Keys: → next, N notes, T timer, F full screen.
-Still to do: fill `[Speaker 1]`, `[Speaker 2]`, `[Module]`, `[University]` and `[£__]` prices; swap the
-stock photos in the gallery/slideshow screenshots for the owner's own photos (they're sending some).
-The owner also asked about Canva; the deck can be recreated there if Canva is connected.
+(published privately at https://claude.ai/artifact/DptyyPSgFWVAUXtZzKYnvR). 16 slides; Speaker 1 does the
+story + live tappable demo (Polaroid reveal, Everyone's photos, edit a capsule, Photo viewer setting),
+Speaker 2 does features (7 cards), themes, tech, trust, business model, proof (47 app tests, 76 server
+checks), roadmap and the countdown finale. Cards are dark tinted glass (`--acc` colour per card), text sized
+up for the room. Keys: → next, N notes, T timer, F full screen. Screenshots of the app live in `img/`.
+Still to do: swap the stock photos in the gallery/slideshow screenshots for the owner's own photos.
 
 ## Open items
 - Google sign-in on iPhone needs an iOS OAuth client + `GOOGLE_IOS_CLIENT_ID` GitHub variable (IOS.md).
